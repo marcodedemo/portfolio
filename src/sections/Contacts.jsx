@@ -209,7 +209,7 @@ function Contacts() {
                     mt: 1,
                   }}
                 >
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 0.8 }}>
+                  <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
                     <Box
                       sx={{
                         width: 8,
@@ -227,12 +227,6 @@ function Contacts() {
                       {t.contacts.available}
                     </Typography>
                   </Box>
-                  <Typography
-                    variant="body2"
-                    sx={{ color: theme.palette.text.secondary, fontSize: "0.78rem", lineHeight: 1.6 }}
-                  >
-                    {t.contacts.availableDesc}
-                  </Typography>
                 </Box>
               </AnimateOnView>
             </Box>

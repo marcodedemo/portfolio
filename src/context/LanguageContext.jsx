@@ -1,9 +1,11 @@
 import { createContext, useContext, useState, useEffect } from "react";
 import translations from "../data/translations";
+import { SHOW_SWITCHES } from "../data/features";
 
 const LanguageContext = createContext();
 
 function savedLang() {
+  if (!SHOW_SWITCHES) return "it";
   try {
     return localStorage.getItem("lang") === "en" ? "en" : "it";
   } catch {

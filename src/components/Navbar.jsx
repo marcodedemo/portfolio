@@ -15,6 +15,7 @@ import { useLocation } from "react-router-dom";
 
 import Logo from "../common/Logo";
 import Links from "../data/Links";
+import { SHOW_SWITCHES } from "../data/features";
 import { useLang } from "../context/LanguageContext";
 
 function Navbar({ mode, toggleMode }) {
@@ -181,7 +182,7 @@ function Navbar({ mode, toggleMode }) {
         })}
       </Box>
 
-      <Box sx={{ px: 3, py: 3, borderTop: `1px solid ${divider}` }}>
+      {SHOW_SWITCHES && <Box sx={{ px: 3, py: 3, borderTop: `1px solid ${divider}` }}>
         <Typography
           sx={{
             fontSize: "0.65rem",
@@ -198,7 +199,7 @@ function Navbar({ mode, toggleMode }) {
           {langButton}
           {themeButton}
         </Box>
-      </Box>
+      </Box>}
     </Box>
   );
 
@@ -295,10 +296,12 @@ function Navbar({ mode, toggleMode }) {
                     </Link>
                   );
                 })}
-                <Box sx={{ display: "flex", gap: 1 }}>
-                  {langButton}
-                  {themeButton}
-                </Box>
+                {SHOW_SWITCHES && (
+                  <Box sx={{ display: "flex", gap: 1 }}>
+                    {langButton}
+                    {themeButton}
+                  </Box>
+                )}
               </Box>
             </Container>
           </Toolbar>

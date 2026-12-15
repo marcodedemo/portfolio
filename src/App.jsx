@@ -11,6 +11,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import BackToTop from "./components/BackToTop";
 import CookieConsent from "./components/CookieConsent";
+import { SHOW_SWITCHES } from "./data/features";
 
 const colors = {
   dark: {
@@ -35,6 +36,7 @@ function read(key) {
 }
 
 function initialMode() {
+  if (!SHOW_SWITCHES) return "dark";
   const saved = read("theme-mode");
   if (saved === "light" || saved === "dark") return saved;
   return window.matchMedia?.("(prefers-color-scheme: light)").matches ? "light" : "dark";

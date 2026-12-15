@@ -1,6 +1,6 @@
 const translations = {
   it: {
-    whatsappText: "Ciao Marco, vorrei prenotare l'analisi gratuita di 30 minuti.",
+    whatsappText: "Ciao Marco, ti scrivo dal tuo sito: vorrei parlarti di un progetto.",
     nav: {
       home: "Home",
       whoAmI: "Chi Sono",
@@ -19,13 +19,13 @@ const translations = {
       backToTop: "Torna all'inizio",
     },
     jumbo: {
-      headline: "Siti, gestionali e automazioni AI",
+      headline: "Siti, gestionali e assistenti AI",
       headlineAccent: "per studi professionali e PMI.",
-      subtitle: "Progetto e sviluppo siti veloci e curati, pensati per convertire le visite in richieste di contatto.",
+      subtitle: "Siti che portano richieste di contatto e strumenti su misura che semplificano il lavoro di ogni giorno.",
       intro: "Sono",
       description: "sviluppatore web freelance a Follina\u00a0(TV). Lavori direttamente con me, dal primo incontro alla messa online.",
-      cta1: "Prenota l'analisi gratuita",
-      ctaNote: "30 minuti, senza impegno: ti mostro dove la tua attività può risparmiare tempo con l'AI.",
+      cta1: "Richiedi un preventivo gratuito",
+      ctaNote: "Raccontami cosa ti serve: rispondo entro un giorno lavorativo, senza impegno.",
       cta2: "Guarda i miei lavori",
     },
     about: {
@@ -35,8 +35,8 @@ const translations = {
       body1: "Marco De Demo",
       body2: "e sviluppo siti e applicazioni web da oltre cinque anni. Lavoro in prima persona: parli sempre con chi scrive il codice, senza intermediari.",
       body3: "Prima di scrivere una riga di codice cerco di capire la tua attività e i tuoi clienti. Poi costruisco un sito veloce, chiaro e facile da trovare su Google.",
-      body4: "Non sai da dove partire?",
-      body5: "Prenota un'analisi gratuita di 30 minuti: ti mostro dove puoi risparmiare tempo.",
+      body4: "Hai un progetto in mente?",
+      body5: "Scrivimi cosa ti serve: ti dico come lo farei, in quanto tempo e a che costo.",
       photoAlt: "Marco De Demo, sviluppatore web freelance a Follina",
     },
     portfolio: {
@@ -65,9 +65,9 @@ const translations = {
           tags: ["Conversione", "Form contatti", "Statistiche"],
         },
         {
-          title: "Gestionali e aree riservate",
-          description: "Strumenti su misura per la tua attività: prenotazioni, gestione clienti, documenti e automazioni.",
-          tags: ["Prenotazioni", "Area clienti", "Automazioni"],
+          title: "Gestionali e assistenti AI",
+          description: "Strumenti su misura per la tua attività: prenotazioni, gestione clienti, documenti e assistenti AI che rispondono ai visitatori del sito.",
+          tags: ["Prenotazioni", "Area clienti", "Assistenti AI"],
         },
         {
           title: "Restyling e assistenza",
@@ -81,7 +81,7 @@ const translations = {
       title: "Dal primo contatto alla messa online",
       subtitle: "Un percorso semplice, con tempi e costi chiari fin dall'inizio.",
       steps: [
-        { title: "Analisi gratuita", description: "30 minuti per capire la tua attività e i tuoi obiettivi, e mostrarti dove puoi risparmiare tempo." },
+        { title: "Ascolto", description: "Mi racconti la tua attività, cosa ti serve e il budget. È gratis e senza impegno." },
         { title: "Progetto", description: "Definiamo struttura, contenuti e stile. Ricevi un preventivo chiaro con tempi e costi." },
         { title: "Sviluppo", description: "Costruisco il sito e ti mostro i progressi. Puoi dare feedback in ogni fase." },
         { title: "Lancio e supporto", description: "Pubblico il sito, ti spiego come usarlo e resto disponibile per modifiche e assistenza." },
@@ -89,22 +89,21 @@ const translations = {
     },
     contacts: {
       label: "Lavoriamo insieme",
-      title: "Prenota un'analisi",
-      titleAccent: "gratuita di 30 minuti.",
-      subtitle: "Ti mostro dove la tua attività può risparmiare tempo con l'AI, senza impegno. Scrivimi dal form, su WhatsApp o via email: rispondo entro un giorno lavorativo.",
+      title: "Raccontami cosa ti serve.",
+      titleAccent: "Il preventivo è gratuito.",
+      subtitle: "Bastano due righe: un sito nuovo, uno da rifare o un gestionale su misura. Scrivimi dal form, su WhatsApp o via email e ti rispondo entro un giorno lavorativo.",
       quickLinks: [
         { label: "Email", value: "marco.dedemo@gmail.com" },
         { label: "LinkedIn", value: "/in/marcodedemo" },
       ],
-      available: "Disponibile",
-      availableDesc: "Attualmente disponibile per nuovi progetti freelance e collaborazioni.",
+      available: "Disponibile per nuovi progetti",
     },
     form: {
       title: "Scrivimi direttamente",
       name: "Nome",
       email: "Email",
       message: "Messaggio",
-      messagePlaceholder: "Raccontami la tua attività e cosa vorresti migliorare: ti propongo un orario per l'analisi gratuita.",
+      messagePlaceholder: "Che attività hai e cosa ti serve? Se li conosci, aggiungi tempi e budget indicativo.",
       submit: "Invia messaggio",
       sending: "Invio in corso...",
       successTitle: "Messaggio inviato!",
@@ -143,7 +142,7 @@ const translations = {
   },
 
   en: {
-    whatsappText: "Hi Marco, I'd like to book the free 30-minute assessment.",
+    whatsappText: "Hi Marco, I'm writing from your website: I'd like to talk about a project.",
     nav: {
       home: "Home",
       whoAmI: "About",
@@ -162,13 +161,13 @@ const translations = {
       backToTop: "Back to top",
     },
     jumbo: {
-      headline: "Websites, business software and AI automations",
+      headline: "Websites, business software and AI assistants",
       headlineAccent: "for professional firms and small businesses.",
-      subtitle: "I design and build fast, polished websites that convert visits into enquiries.",
+      subtitle: "Websites that bring in enquiries and custom tools that make everyday work simpler.",
       intro: "I'm",
       description: "a freelance web developer based in Follina, near Treviso, Italy. You work directly with me, from the first meeting to launch.",
-      cta1: "Book your free assessment",
-      ctaNote: "30 minutes, no strings attached: I'll show you where your business can save time with AI.",
+      cta1: "Request a free quote",
+      ctaNote: "Tell me what you need: I reply within one business day, with no obligation.",
       cta2: "View my work",
     },
     about: {
@@ -178,8 +177,8 @@ const translations = {
       body1: "Marco De Demo",
       body2: "and I've been building websites and web applications for over five years. I work hands-on: you always talk to the person writing the code, with no middlemen.",
       body3: "Before writing a single line of code, I get to know your business and your customers. Then I build a site that is fast, clear and easy to find on Google.",
-      body4: "Not sure where to start?",
-      body5: "Book a free 30-minute assessment and I'll show you where you can save time.",
+      body4: "Got a project in mind?",
+      body5: "Tell me what you need and I'll explain how I'd build it, how long it takes and what it costs.",
       photoAlt: "Marco De Demo, freelance web developer in Follina",
     },
     portfolio: {
@@ -208,9 +207,9 @@ const translations = {
           tags: ["Conversion", "Contact forms", "Analytics"],
         },
         {
-          title: "Custom tools and client areas",
-          description: "Tailored tools for your business: bookings, client management, documents and automations.",
-          tags: ["Bookings", "Client area", "Automations"],
+          title: "Custom tools and AI assistants",
+          description: "Tailored tools for your business: bookings, client management, documents and AI assistants that answer your website visitors.",
+          tags: ["Bookings", "Client area", "AI assistants"],
         },
         {
           title: "Redesign and support",
@@ -224,7 +223,7 @@ const translations = {
       title: "From first contact to launch",
       subtitle: "A simple process, with clear timing and costs from the start.",
       steps: [
-        { title: "Free assessment", description: "30 minutes to understand your business and goals, and show you where you can save time." },
+        { title: "Listen", description: "You tell me about your business, what you need and your budget. It's free, with no obligation." },
         { title: "Plan", description: "We define structure, content and style. You get a clear quote with timing and costs." },
         { title: "Build", description: "I build the site and share progress. You can give feedback at every step." },
         { title: "Launch and support", description: "I publish the site, show you how to use it and stay available for changes and support." },
@@ -232,22 +231,21 @@ const translations = {
     },
     contacts: {
       label: "Let's work together",
-      title: "Book a free",
-      titleAccent: "30-minute assessment.",
-      subtitle: "I'll show you where your business can save time with AI, no strings attached. Use the form, WhatsApp or email: I reply within one business day.",
+      title: "Tell me what you need.",
+      titleAccent: "The quote is free.",
+      subtitle: "A couple of lines are enough: a new website, a redesign or a custom business tool. Use the form, WhatsApp or email and I'll reply within one business day.",
       quickLinks: [
         { label: "Email", value: "marco.dedemo@gmail.com" },
         { label: "LinkedIn", value: "/in/marcodedemo" },
       ],
-      available: "Available",
-      availableDesc: "Currently available for new freelance projects and collaborations.",
+      available: "Available for new projects",
     },
     form: {
       title: "Send me a message",
       name: "Name",
       email: "Email",
       message: "Message",
-      messagePlaceholder: "Tell me about your business and what you'd like to improve: I'll suggest a time for the free assessment.",
+      messagePlaceholder: "What does your business do and what do you need? If you know them, add timing and a rough budget.",
       submit: "Send message",
       sending: "Sending...",
       successTitle: "Message sent!",
