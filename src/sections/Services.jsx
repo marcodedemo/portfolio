@@ -1,267 +1,156 @@
-import { Box, Typography, Container } from "@mui/material";
-import { useTheme } from "@mui/material/styles";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-
-import WebIcon from "@mui/icons-material/Web";
-import RocketLaunchIcon from "@mui/icons-material/RocketLaunch";
-import StorageIcon from "@mui/icons-material/Storage";
-import BuildIcon from "@mui/icons-material/Build";
-import AnimateOnView from "../common/AnimateOnView";
+import { useRef, useState } from "react";
+import ServiceFigure from "../common/ServiceFigure";
+import { ScrollTrigger, useGSAP, MOTION_OK } from "../common/gsap";
+import { useMedia } from "../common/useMedia";
 import { useLang } from "../context/LanguageContext";
 
-const serviceIcons = [WebIcon, RocketLaunchIcon, StorageIcon, BuildIcon];
+// Soglia da tenere uguale a quella dei Servizi in style.css
+const WIDE = "(min-width: 900px), (min-width: 640px) and (orientation: landscape)";
+// Sotto questa altezza testo e figura non stanno insieme in una schermata
+const PINNED = `(min-height: 540px) and (orientation: portrait) and ${MOTION_OK}`;
 
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.13 } },
-};
+function Head() {
+  const { t } = useLang();
+  return (
+    <div className="services-head">
+      <h2 id="services-title">{t.services.title}</h2>
+      <p>{t.services.subtitle}</p>
+    </div>
+  );
+}
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 50 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.25, 0.1, 0.25, 1] } },
-};
+function ServiceText({ item }) {
+  return (
+    <>
+      <h3>{item.title}</h3>
+      <p>{item.description}</p>
+      <ul>
+        {item.tags.map((tag) => <li key={tag}>{tag}</li>)}
+      </ul>
+    </>
+  );
+}
 
-function ServiceCard({ service }) {
-  const theme = useTheme();
-  const Icon = service.icon;
+function More() {
+  const { t } = useLang();
+  return (
+    <p className="services-more">
+      <strong>{t.services.ctaTitle}</strong> {t.services.ctaDesc}{" "}
+      <a className="link" href="#contacts">{t.services.ctaBtn}</a>
+    </p>
+  );
+}
+
+// Schermi larghi: la figura resta ferma, i servizi scorrono accanto
+function SideBySide() {
+  const { t } = useLang();
+  const list = useRef(null);
+  const [step, setStep] = useState(-1);
+
+  // Attivo è l'ultimo blocco che ha superato la metà dello schermo
+  useGSAP(() => {
+    const pick = () => {
+      const line = window.innerHeight * 0.5;
+      setStep([...list.current.children].filter((block) => block.getBoundingClientRect().top < line).length - 1);
+    };
+    ScrollTrigger.create({
+      trigger: list.current,
+      start: "top bottom",
+      end: "bottom top",
+      onUpdate: pick,
+      onRefresh: pick,
+    });
+  });
 
   return (
-    <motion.div
-      variants={cardVariants}
-      whileHover={{ y: -8, transition: { type: "spring", stiffness: 300, damping: 22 } }}
-      style={{ height: "100%" }}
-    >
-      <Box
-        sx={{
-          height: "100%",
-          p: { xs: 3, md: 4 },
-          borderRadius: "16px",
-          border: `1px solid`,
-          borderColor:
-            theme.palette.mode === "dark"
-              ? "rgba(255,255,255,0.07)"
-              : "rgba(0,0,0,0.07)",
-          backgroundColor:
-            theme.palette.mode === "dark"
-              ? "rgba(255,255,255,0.03)"
-              : "rgba(0,0,0,0.02)",
-          position: "relative",
-          overflow: "hidden",
-          transition: "border-color 0.3s, box-shadow 0.3s, background-color 0.3s",
-          "&:hover": {
-            borderColor: `${service.accent}50`,
-            boxShadow: `0 12px 40px ${service.accent}18`,
-            backgroundColor:
-              theme.palette.mode === "dark"
-                ? `${service.accent}08`
-                : `${service.accent}05`,
-          },
-        }}
-      >
-        {/* Background glow */}
-        <Box
-          sx={{
-            position: "absolute",
-            top: -40,
-            right: -40,
-            width: 160,
-            height: 160,
-            borderRadius: "50%",
-            background: `radial-gradient(circle, ${service.accent}18 0%, transparent 70%)`,
-            pointerEvents: "none",
-          }}
-        />
+    <div className="services-beside">
+      <div className="services-side">
+        <Head />
+        <div className="services-figure"><ServiceFigure step={step} /></div>
+      </div>
+      <div className="services-list" ref={list}>
+        {t.services.items.map((item, i) => (
+          <article key={item.title} className={i === step ? "is-active" : undefined}>
+            <ServiceText item={item} />
+          </article>
+        ))}
+        <More />
+      </div>
+    </div>
+  );
+}
 
-        {/* Icon */}
-        <Box
-          sx={{
-            display: "inline-flex",
-            p: 1.5,
-            borderRadius: "12px",
-            backgroundColor: `${service.accent}18`,
-            color: service.accent,
-            mb: 2.5,
-          }}
-        >
-          <Icon sx={{ fontSize: 36 }} />
-        </Box>
+// Telefono: una schermata ferma, scorrendo cambiano insieme testo e figura
+function PinnedServices() {
+  const { t } = useLang();
+  const { items } = t.services;
+  const track = useRef(null);
+  const pin = useRef(null);
+  const [step, setStep] = useState(-1); // -1: la figura è ancora la m
 
-        {/* Title */}
-        <Typography
-          variant="h6"
-          component="h3"
-          sx={{ fontWeight: 700, mb: 1.5, fontSize: { xs: "1.05rem", md: "1.15rem" } }}
-        >
-          {service.title}
-        </Typography>
+  useGSAP(() => {
+    const pick = () => {
+      const passed = parseFloat(getComputedStyle(pin.current).top) - track.current.getBoundingClientRect().top;
+      const unit = (track.current.offsetHeight - pin.current.offsetHeight) / items.length;
+      const entered = passed > -window.innerHeight * 0.45;
+      setStep(entered ? Math.max(0, Math.min(items.length - 1, Math.floor(passed / unit))) : -1);
+    };
+    ScrollTrigger.create({
+      trigger: track.current,
+      start: "top bottom",
+      end: "bottom top",
+      onUpdate: pick,
+      onRefresh: pick,
+    });
+  });
 
-        {/* Description */}
-        <Typography
-          variant="body2"
-          sx={{
-            color: theme.palette.text.secondary,
-            lineHeight: 1.75,
-            mb: 2.5,
-          }}
-        >
-          {service.description}
-        </Typography>
+  const shown = Math.max(0, step);
+  return (
+    <>
+      <Head />
+      <div className="services-track" ref={track} style={{ "--count": items.length }}>
+        <div className="services-pin" ref={pin}>
+          <div className="services-swap">
+            {items.map((item, i) => (
+              <article key={item.title} className={i === shown ? "is-active" : i < shown ? "is-past" : undefined}>
+                <ServiceText item={item} />
+              </article>
+            ))}
+          </div>
+          <div className="services-figure"><ServiceFigure step={step} /></div>
+        </div>
+      </div>
+      <More />
+    </>
+  );
+}
 
-        {/* Tags */}
-        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75 }}>
-          {service.tags.map((tag) => (
-            <Box
-              key={tag}
-              sx={{
-                px: 1.2,
-                py: 0.4,
-                borderRadius: "100px",
-                backgroundColor: `${service.accent}15`,
-                border: `1px solid ${service.accent}30`,
-                fontSize: "0.7rem",
-                fontWeight: 600,
-                color: service.accent,
-                letterSpacing: "0.02em",
-              }}
-            >
-              {tag}
-            </Box>
-          ))}
-        </Box>
-      </Box>
-    </motion.div>
+// Schermi bassi e movimenti ridotti: niente di fisso, ogni servizio ha la sua figura
+function StackedServices() {
+  const { t } = useLang();
+  return (
+    <>
+      <Head />
+      <div className="services-stack">
+        {t.services.items.map((item, i) => (
+          <article key={item.title}>
+            <div className="services-figure"><ServiceFigure step={i} /></div>
+            <ServiceText item={item} />
+          </article>
+        ))}
+      </div>
+      <More />
+    </>
   );
 }
 
 function Services() {
-  const theme = useTheme();
-  const { t } = useLang();
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
-
-  const accents = ["#3b82f6", "#8b5cf6", "#10b981", "#f59e0b"];
-
-  const services = t.services.items.map((item, i) => ({
-    ...item,
-    icon: serviceIcons[i],
-    accent: accents[i],
-  }));
-
+  const wide = useMedia(WIDE);
+  const pinned = useMedia(PINNED);
   return (
-    <Box component="section" aria-labelledby="services-title" sx={{ py: { xs: theme.spacing(8), md: theme.spacing(10) }, scrollMarginTop: "80px" }} id="services">
-      <Container maxWidth="xl">
-        <Box maxWidth="md" sx={{ margin: { xs: 0, md: "0 auto" } }}>
-
-          <AnimateOnView variant="fade-right">
-            <Typography
-              variant="span"
-              sx={{
-                color: theme.palette.primary.main,
-                fontWeight: 700,
-                fontSize: "0.8rem",
-                letterSpacing: "0.12em",
-                textTransform: "uppercase",
-                display: "block",
-                mb: 1,
-              }}
-            >
-              {t.services.label}
-            </Typography>
-          </AnimateOnView>
-
-          <AnimateOnView variant="fade-right" delay={0.08}>
-            <Typography id="services-title" variant="h2" sx={{ fontWeight: 700, mb: 1.5 }}>
-              {t.services.title}
-            </Typography>
-          </AnimateOnView>
-
-          <AnimateOnView variant="fade-right" delay={0.14}>
-            <Typography
-              variant="p"
-              sx={{
-                display: "block",
-                color: theme.palette.text.secondary,
-                maxWidth: "520px",
-                lineHeight: 1.7,
-                mb: 6,
-              }}
-            >
-              {t.services.subtitle}
-            </Typography>
-          </AnimateOnView>
-
-          <Box
-            ref={ref}
-            component={motion.div}
-            variants={containerVariants}
-            initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
-            sx={{
-              display: "grid",
-              gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)" },
-              gap: "20px",
-            }}
-          >
-            {services.map((service) => (
-              <ServiceCard key={service.title} service={service} />
-            ))}
-          </Box>
-
-          {/* Bottom CTA */}
-          <AnimateOnView variant="fade-up" delay={0.1}>
-            <Box
-              sx={{
-                mt: 7,
-                p: { xs: 3, md: 4 },
-                borderRadius: "16px",
-                border: `1px solid ${theme.palette.primary.main}30`,
-                backgroundColor: `${theme.palette.primary.main}08`,
-                display: "flex",
-                flexDirection: { xs: "column", sm: "row" },
-                alignItems: { xs: "flex-start", sm: "center" },
-                justifyContent: "space-between",
-                gap: 3,
-              }}
-            >
-              <Box>
-                <Typography sx={{ fontWeight: 700, fontSize: "1.1rem", mb: 0.5 }}>
-                  {t.services.ctaTitle}
-                </Typography>
-                <Typography
-                  variant="body2"
-                  sx={{ color: theme.palette.text.secondary }}
-                >
-                  {t.services.ctaDesc}
-                </Typography>
-              </Box>
-              <Box
-                component="a"
-                href="#contacts"
-                sx={{
-                  display: "inline-block",
-                  px: 3,
-                  py: 1.4,
-                  borderRadius: "10px",
-                  backgroundColor: theme.palette.primary.main,
-                  color: theme.palette.primary.contrastText,
-                  fontWeight: 700,
-                  fontSize: "0.9rem",
-                  textDecoration: "none",
-                  whiteSpace: "nowrap",
-                  flexShrink: 0,
-                  transition: "opacity 0.2s, transform 0.2s",
-                  "&:hover": { opacity: 0.88, transform: "translateY(-1px)" },
-                }}
-              >
-                {t.services.ctaBtn}
-              </Box>
-            </Box>
-          </AnimateOnView>
-
-        </Box>
-      </Container>
-    </Box>
+    <section id="services" className="services wrap" aria-labelledby="services-title">
+      {wide ? <SideBySide /> : pinned ? <PinnedServices /> : <StackedServices />}
+    </section>
   );
 }
 

@@ -1,46 +1,26 @@
-import { Typography, Box } from "@mui/material";
-import { useTheme } from "@mui/material/styles";
+import { ARCH, MARK, MARK_BOX, STEM } from "./logoPaths";
 
-function Logo({ fontSize }) {
-  const theme = useTheme();
-
-  // Font
-  const fontFamily =
-    '"Inter Variable",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"';
-
-  // Stile Parentesi
-  const logoBrackets = {
-    fontWeight: "600",
-    fontFamily,
-    fontSize,
-    color: theme.palette.primary.dark,
-    ...theme.applyStyles("dark", {
-      color: theme.palette.primary.main,
-    }),
-  };
-
-  // Stile Lettera
-  const logoLetter = {
-    fontSize: fontSize - 2,
-    color: "#000000",
-    fontWeight: "600",
-    fontFamily,
-    ...theme.applyStyles("dark", {
-      color: "#ffffff",
-    }),
-  };
-
+// Le due D che all'apertura ruotano e si uniscono nella m: il movimento è in CSS
+export function MarkIntro() {
   return (
-    <Box sx={{ display: "flex", alignItems: "center", gap: "2px" }}>
-      {/* Parentesi sinistra */}
-      <Typography variant="string" sx={logoBrackets}>&#123;</Typography>
+    <>
+      {["first", "second"].map((name) => (
+        <g key={name} className={`mark-d mark-${name}`}>
+          <path d={ARCH} />
+          <path className="mark-stem" d={STEM} />
+        </g>
+      ))}
+      {/* A fine movimento copre la giuntura tra i due archi */}
+      <path className="mark-whole" d={MARK} />
+    </>
+  );
+}
 
-      {/* Lettera M con fontSize ridotto */}
-      <Typography variant="string" sx={logoLetter}>M</Typography>
-
-      {/* Parentesi destra */}
-      <Typography variant="string" sx={logoBrackets}>&#125;</Typography>
-    </Box>
+function Logo({ intro }) {
+  return (
+    <svg className="logo" viewBox={MARK_BOX} aria-hidden="true" focusable="false">
+      {intro ? <MarkIntro /> : <path d={MARK} />}
+    </svg>
   );
 }
 

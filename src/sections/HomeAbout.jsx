@@ -1,107 +1,46 @@
-import { Box, Typography, Container } from "@mui/material";
-import { useTheme } from "@mui/material/styles";
-
-import AnimateOnView from "../common/AnimateOnView";
+import { useRef } from "react";
+import photo from "../assets/marco-de-demo.webp";
+import { gsap, useGSAP, MOTION_OK } from "../common/gsap";
 import { useLang } from "../context/LanguageContext";
-import portrait from "../assets/marco-de-demo.webp";
 
 function HomeAbout() {
-  const theme = useTheme();
   const { t } = useLang();
-  const primary = theme.palette.primary.main;
+  const arch = useRef(null);
+
+  // Sale prima l'arco, poi la persona
+  useGSAP(
+    () => {
+      gsap.matchMedia().add(MOTION_OK, () => {
+        gsap
+          .timeline({
+            defaults: { yPercent: 100, ease: "power2.out" },
+            scrollTrigger: { trigger: arch.current, start: "top 92%", end: "top 25%", scrub: 0.5 },
+          })
+          .from("span", { duration: 0.8 }, 0)
+          .from("img", { duration: 0.75 }, 0.25);
+      });
+    },
+    { scope: arch }
+  );
 
   return (
-    <Box
-      component="section"
-      aria-labelledby="about-title"
-      id="about"
-      sx={{ py: { xs: 8, md: 10 }, scrollMarginTop: "80px" }}
-    >
-      <Container maxWidth="xl">
-        <Box maxWidth="md" sx={{ margin: { xs: 0, md: "0 auto" } }}>
-
-          {/* Etichetta e titolo su tutta la larghezza */}
-          <AnimateOnView variant="fade-right">
-            <Typography
-              sx={{
-                color: primary,
-                fontWeight: 700,
-                fontSize: "0.8rem",
-                letterSpacing: "0.12em",
-                textTransform: "uppercase",
-                mb: 1,
-              }}
-            >
-              {t.about.label}
-            </Typography>
-          </AnimateOnView>
-
-          <AnimateOnView variant="fade-right" delay={0.06}>
-            <Typography id="about-title" variant="h2" sx={{ fontWeight: 700, mb: { xs: 4, md: 5 } }}>
-              {t.about.title}
-            </Typography>
-          </AnimateOnView>
-
-          {/* Sotto: foto a sinistra, testo a destra (su mobile foto sopra il testo) */}
-          <Box
-            sx={{
-              display: "grid",
-              gridTemplateColumns: { xs: "1fr", md: "280px minmax(0, 1fr)" },
-              gap: { xs: 4, md: 6 },
-              alignItems: "center",
-            }}
-          >
-            <AnimateOnView variant="fade-left" delay={0.1}>
-              <Box
-                component="img"
-                src={portrait}
-                width={600}
-                height={800}
-                alt={t.about.photoAlt}
-                loading="lazy"
-                decoding="async"
-                sx={{
-                  display: "block",
-                  width: "100%",
-                  maxWidth: { xs: 220, md: "none" },
-                  height: "auto",
-                  aspectRatio: "3 / 4",
-                  objectFit: "cover",
-                  borderRadius: "20px",
-                  border: `1px solid ${primary}40`,
-                  boxShadow: `0 20px 60px ${primary}20`,
-                }}
-              />
-            </AnimateOnView>
-
-            <AnimateOnView variant="fade-right" delay={0.14}>
-              <Typography
-                variant="p"
-                sx={{
-                  display: "block",
-                  color: theme.palette.mode === "dark" ? theme.palette.text.secondary : theme.palette.text.primary,
-                  lineHeight: 1.85,
-                }}
-              >
-                {t.about.intro}{" "}
-                <Box component="span" sx={{ color: primary, fontWeight: 600 }}>
-                  {t.about.body1}
-                </Box>
-                {" "}{t.about.body2}
-                <br /><br />
-                {t.about.body3}
-                <br /><br />
-                <Box component="span" sx={{ color: primary, fontWeight: 600 }}>
-                  {t.about.body4}
-                </Box>
-                {" "}{t.about.body5}
-              </Typography>
-            </AnimateOnView>
-          </Box>
-
-        </Box>
-      </Container>
-    </Box>
+    <section id="about" className="about wrap" aria-labelledby="about-title">
+      <div className="about-text">
+        <h2 id="about-title">{t.about.title}</h2>
+        <p>
+          {t.about.intro} <strong>{t.about.body1}</strong> {t.about.body2}
+        </p>
+        <p>{t.about.body3}</p>
+        <p>
+          <strong>{t.about.body4}</strong> {t.about.body5}
+        </p>
+      </div>
+      <div className="about-arch" ref={arch}>
+        <span aria-hidden="true" />
+        {/* Niente loading="lazy": ritagliata fuori vista, partirebbe solo ad animazione iniziata */}
+        <img src={photo} width={1086} height={1432} alt={t.about.photoAlt} decoding="async" />
+      </div>
+    </section>
   );
 }
 

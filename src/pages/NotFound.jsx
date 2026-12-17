@@ -1,24 +1,9 @@
 import { useEffect } from "react";
-import { Box, Typography, Button, Container } from "@mui/material";
-import { useTheme } from "@mui/material/styles";
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import { ArrowLeft } from "@phosphor-icons/react";
 import { useLang } from "../context/LanguageContext";
 
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.25, 0.1, 0.25, 1] } },
-};
-
 function NotFound() {
-  const theme = useTheme();
-  const primary = theme.palette.primary.main;
   const { t } = useLang();
 
   useEffect(() => {
@@ -30,109 +15,15 @@ function NotFound() {
   }, []);
 
   return (
-    <Box
-      component="main"
-      sx={{
-        minHeight: "calc(100dvh - 80px)",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        position: "relative",
-        overflow: "hidden",
-      }}
-    >
-      <Container maxWidth="sm" sx={{ position: "relative", zIndex: 1, textAlign: "center" }}>
-        <motion.div variants={containerVariants} initial="hidden" animate="visible">
-
-          {/* 404 numero grande */}
-          <motion.div variants={itemVariants}>
-            <Typography
-              sx={{
-                fontSize: { xs: "7rem", md: "11rem" },
-                fontWeight: 800,
-                lineHeight: 1,
-                color: primary,
-                opacity: 0.15,
-                letterSpacing: "-4px",
-                userSelect: "none",
-              }}
-            >
-              404
-            </Typography>
-          </motion.div>
-
-          {/* Logo */}
-          <motion.div variants={itemVariants} style={{ marginTop: "-32px" }}>
-            <Typography
-              sx={{
-                fontFamily: "'Inter', 'Roboto', sans-serif",
-                fontSize: { xs: "2rem", md: "2.8rem" },
-                fontWeight: 700,
-                color: primary,
-                letterSpacing: "-1px",
-                mb: 2,
-              }}
-            >
-              {"{ M }"}
-            </Typography>
-          </motion.div>
-
-          {/* Titolo */}
-          <motion.div variants={itemVariants}>
-            <Typography
-              variant="h2"
-              component="h1"
-              sx={{ fontWeight: 700, mb: 2, fontSize: { xs: "1.4rem", md: "1.8rem" } }}
-            >
-              {t.notFound.title}
-            </Typography>
-          </motion.div>
-
-          {/* Descrizione */}
-          <motion.div variants={itemVariants}>
-            <Typography
-              variant="body1"
-              sx={{
-                color: theme.palette.text.secondary,
-                lineHeight: 1.7,
-                mb: 5,
-                maxWidth: "380px",
-                mx: "auto",
-              }}
-            >
-              {t.notFound.description}
-            </Typography>
-          </motion.div>
-
-          {/* CTA */}
-          <motion.div variants={itemVariants}>
-            <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
-              <Button
-                component={Link}
-                to="/"
-                variant="contained"
-                color="primary"
-                size="large"
-                startIcon={<ArrowBackIcon />}
-                sx={{
-                  textTransform: "none",
-                  fontWeight: 700,
-                  px: 4,
-                  py: 1.5,
-                  borderRadius: "12px",
-                  boxShadow: `0 4px 24px ${primary}45`,
-                  "&:hover": { boxShadow: `0 6px 32px ${primary}65` },
-                  transition: "box-shadow 0.2s",
-                }}
-              >
-                {t.notFound.back}
-              </Button>
-            </motion.div>
-          </motion.div>
-
-        </motion.div>
-      </Container>
-    </Box>
+    <main id="main" tabIndex={-1} className="wrap not-found">
+      <p className="not-found-code" aria-hidden="true">404</p>
+      <h1>{t.notFound.title}</h1>
+      <p className="lead">{t.notFound.description}</p>
+      <Link className="button" to="/">
+        <ArrowLeft size={20} weight="bold" aria-hidden="true" />
+        {t.notFound.back}
+      </Link>
+    </main>
   );
 }
 

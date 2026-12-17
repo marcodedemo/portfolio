@@ -1,3 +1,3 @@
-// false: nasconde i pulsanti lingua e tema e ignora le scelte salvate in passato
-// (sito in italiano, tema scuro). true: li ripristina.
+// false: nasconde il pulsante lingua e ignora la scelta salvata in passato
+// (sito in italiano). true: lo ripristina.
 export const SHOW_SWITCHES = false;
