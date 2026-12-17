@@ -1,11 +1,9 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "@phosphor-icons/react";
-import { useLang } from "../context/LanguageContext";
+import t from "../data/texts";
 
 function NotFound() {
-  const { t } = useLang();
-
   useEffect(() => {
     const meta = document.createElement("meta");
     meta.name = "robots";

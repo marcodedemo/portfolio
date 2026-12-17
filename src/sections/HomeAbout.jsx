@@ -1,10 +1,9 @@
 import { useRef } from "react";
 import photo from "../assets/marco-de-demo.webp";
 import { gsap, useGSAP, MOTION_OK } from "../common/gsap";
-import { useLang } from "../context/LanguageContext";
+import t from "../data/texts";
 
 function HomeAbout() {
-  const { t } = useLang();
   const arch = useRef(null);
 
   // Sale prima l'arco, poi la persona

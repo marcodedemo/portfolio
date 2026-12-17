@@ -3,8 +3,7 @@ import { useLocation } from "react-router-dom";
 import { List, X } from "@phosphor-icons/react";
 import Logo from "../common/Logo";
 import links from "../data/nav";
-import { SHOW_SWITCHES } from "../data/features";
-import { useLang } from "../context/LanguageContext";
+import t from "../data/texts";
 
 // Sezione a metà schermo. "home" contiene "portfolio": vince l'ultima in ordine di pagina.
 function useCurrentSection(pathname) {
@@ -30,7 +29,6 @@ function useCurrentSection(pathname) {
 }
 
 function Header() {
-  const { lang, toggleLang, t } = useLang();
   const { pathname } = useLocation();
   const current = useCurrentSection(pathname);
   const menu = useRef(null);
@@ -44,12 +42,6 @@ function Header() {
       </a>
     ));
 
-  const langButton = SHOW_SWITCHES && (
-    <button type="button" className="lang" onClick={toggleLang} aria-label={t.a11y.switchLanguage}>
-      {lang === "it" ? "EN" : "IT"}
-    </button>
-  );
-
   return (
     <header className="header">
       <a className="header-home" href="/#home" aria-label={`Marco De Demo, ${t.nav.home}`}>
@@ -58,7 +50,6 @@ function Header() {
 
       <nav className="header-nav" aria-label={t.a11y.mainNav}>
         {navLinks()}
-        {langButton}
       </nav>
 
       <button
@@ -80,7 +71,6 @@ function Header() {
         </div>
         <nav aria-label={t.a11y.mainNav}>
           {navLinks(closeMenu)}
-          {langButton}
         </nav>
       </dialog>
     </header>

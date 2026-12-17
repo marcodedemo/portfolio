@@ -1,4 +1,4 @@
-// Ordine della pagina. La home si raggiunge dal logo. Etichette in translations.js (nav.*)
+// Ordine della pagina. La home si raggiunge dal logo. Etichette in texts.js (nav.*)
 const links = [
   { id: "portfolio", navKey: "portfolio" },
   { id: "services", navKey: "services" },

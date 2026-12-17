@@ -1,19 +1,9 @@
 import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "@phosphor-icons/react";
-import { useLang } from "../context/LanguageContext";
+import t from "../data/texts";
 import { EMAIL, GITHUB, LINKEDIN, whatsappUrl, trackWhatsApp } from "../data/contact";
 
-function resetConsent() {
-  try {
-    localStorage.removeItem("cookie-consent");
-  } catch {
-    // storage bloccato: il banner ricompare comunque al prossimo caricamento
-  }
-  window.location.reload();
-}
-
 function Footer() {
-  const { t } = useLang();
   const root = useRef(null);
   const external = { target: "_blank", rel: "noopener noreferrer" };
   const contacts = [
@@ -56,7 +46,6 @@ function Footer() {
         <p className="footer-copy">© {new Date().getFullYear()} Marco De Demo. {t.footer.copyright}</p>
         <div className="footer-legal">
           <a href="/privacy">{t.footer.privacy}</a>
-          <button type="button" onClick={resetConsent}>{t.footer.manageCookies}</button>
         </div>
       </div>
     </footer>

@@ -3,7 +3,7 @@ import { gsap, useGSAP, MOTION_OK } from "./gsap";
 
 // I pezzi della m (due archi e una base) si ricompongono in una figura per
 // ogni servizio. step: -1 e dopo l'ultimo servizio = m, altrimenti indice del
-// servizio. L'ordine di FIGURES segue quello dei servizi in translations.js.
+// servizio. L'ordine di FIGURES segue quello dei servizi in texts.js.
 //
 // x, y, turn: posizione e rotazione dei due archi, speculari
 // leg: lunghezza delle gambe; cut: arco accorciato, in radianti; tip: punta di freccia

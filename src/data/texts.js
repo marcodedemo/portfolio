@@ -1,0 +1,122 @@
+// Tutti i testi del sito
+const texts = {
+  whatsappText: "Ciao Marco, ti scrivo dal tuo sito: vorrei parlarti di un progetto.",
+  nav: {
+    home: "Home",
+    whoAmI: "Chi Sono",
+    services: "Servizi",
+    portfolio: "Portfolio",
+    contacts: "Contatti",
+  },
+  a11y: {
+    mainNav: "Navigazione principale",
+    openMenu: "Apri menu di navigazione",
+    closeMenu: "Chiudi menu",
+    skip: "Vai al contenuto",
+    chooseProject: "Scegli un progetto",
+    newTab: "si apre in una nuova scheda",
+  },
+  jumbo: {
+    headline: ["Siti, gestionali", "e assistenti AI", "per studi e PMI."],
+    intro: "Sono",
+    description: "sviluppatore web freelance in provincia di\u00a0Treviso.",
+    cta: "Richiedi un preventivo gratuito",
+  },
+  about: {
+    label: "Chi sono",
+    title: "Un unico interlocutore, dall'idea alla messa online",
+    intro: "Mi chiamo",
+    body1: "Marco De Demo",
+    body2: "e sviluppo siti e applicazioni web da oltre cinque anni. Lavoro in prima persona: parli sempre con chi scrive il codice, senza intermediari.",
+    body3: "Prima di scrivere una riga di codice cerco di capire la tua attività e i tuoi clienti. Poi costruisco un sito veloce, chiaro e facile da trovare su Google.",
+    body4: "Hai un progetto in mente?",
+    body5: "Scrivimi cosa ti serve: ti dico come lo farei, in quanto tempo e a che costo.",
+    photoAlt: "Marco De Demo, sviluppatore web freelance a Follina",
+  },
+  portfolio: {
+    label: "I miei lavori",
+    title: "Portfolio",
+    subtitle: "Alcuni progetti realizzati per clienti reali.",
+    visit: "Visita il sito",
+  },
+  services: {
+    label: "Cosa posso fare per te",
+    title: "Servizi",
+    subtitle: "Ogni progetto parte dalle esigenze della tua attività, non dalla tecnologia.",
+    ctaTitle: "Non trovi quello che cerchi?",
+    ctaDesc: "Descrivimi il tuo progetto: troveremo insieme la soluzione giusta.",
+    ctaBtn: "Scrivimi",
+    items: [
+      {
+        title: "Siti vetrina per professionisti e aziende",
+        description: "Un sito che presenta bene la tua attività e porta richieste di contatto. Veloce, ottimizzato per Google e perfetto da smartphone.",
+        tags: ["Mobile-first", "SEO di base", "Velocità"],
+      },
+      {
+        title: "Landing page per campagne",
+        description: "Pagine pensate per un solo obiettivo: raccogliere contatti, vendere un servizio o promuovere un evento.",
+        tags: ["Conversione", "Form contatti", "Statistiche"],
+      },
+      {
+        title: "Gestionali e assistenti AI",
+        description: "Strumenti su misura per la tua attività: prenotazioni, gestione clienti, documenti e assistenti AI che rispondono ai visitatori del sito.",
+        tags: ["Prenotazioni", "Area clienti", "Assistenti AI"],
+      },
+      {
+        title: "Restyling e assistenza",
+        description: "Hai già un sito lento o datato? Lo rendo moderno, veloce e sicuro, e posso seguirlo nel tempo.",
+        tags: ["Restyling", "Performance", "Assistenza"],
+      },
+    ],
+  },
+  howIWork: {
+    label: "Come lavoro",
+    title: "Dal primo contatto alla messa online",
+    subtitle: "Un percorso semplice, con tempi e costi chiari fin dall'inizio.",
+    steps: [
+      { title: "Ascolto", description: "Mi racconti la tua attività, cosa ti serve e il budget. È gratis e senza impegno." },
+      { title: "Progetto", description: "Definiamo struttura, contenuti e stile. Ricevi un preventivo chiaro con tempi e costi." },
+      { title: "Sviluppo", description: "Costruisco il sito e ti mostro i progressi. Puoi dare feedback in ogni fase." },
+      { title: "Lancio e supporto", description: "Pubblico il sito, ti spiego come usarlo e resto disponibile per modifiche e assistenza." },
+    ],
+  },
+  contacts: {
+    label: "Lavoriamo insieme",
+    title: "Raccontami cosa ti serve.",
+    titleAccent: "Il preventivo è gratuito.",
+  },
+  form: {
+    name: "Nome",
+    email: "Email",
+    message: "Messaggio",
+    messagePlaceholder: "Che attività hai? Tempi e budget, se li conosci.",
+    submit: "Invia messaggio",
+    sending: "Invio in corso…",
+    successTitle: "Messaggio inviato!",
+    successDesc: "Grazie per avermi scritto. Ti rispondo entro un giorno lavorativo.",
+    successBtn: "Invia un altro messaggio",
+    errorMsg: "Qualcosa è andato storto. Prova a scrivermi direttamente a marco.dedemo@gmail.com",
+    replyNote: "Ti rispondo entro un giorno lavorativo.",
+    privacyNote: "Uso i tuoi dati solo per risponderti. Dettagli nella",
+    errors: {
+      nameRequired: "Il nome è obbligatorio.",
+      emailRequired: "L'email è obbligatoria.",
+      emailInvalid: "Inserisci un'email valida.",
+      messageRequired: "Il messaggio è obbligatorio.",
+      messageTooShort: "Il messaggio è troppo breve (min 20 caratteri).",
+    },
+  },
+  footer: {
+    tagline: "Sviluppatore web freelance a Follina (TV).",
+    contactLabel: "Contatti",
+    copyright: "Tutti i diritti riservati.",
+    privacy: "Privacy Policy",
+  },
+  notFound: {
+    title: "Pagina non trovata",
+    description: "La pagina che cerchi non esiste o è stata spostata. Torna alla home e riparti da lì.",
+    back: "Torna alla home",
+  },
+};
+
+export default texts;

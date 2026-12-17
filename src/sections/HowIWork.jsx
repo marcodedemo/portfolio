@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { gsap, useGSAP, MOTION_OK } from "../common/gsap";
-import { useLang } from "../context/LanguageContext";
+import t from "../data/texts";
 
 // Deve coincidere con la soglia di .process in style.css
 const WIDE = "(min-width: 1100px)";
@@ -40,7 +40,6 @@ function linePath({ width, height, stroke, steps, wide }) {
 }
 
 function HowIWork() {
-  const { t } = useLang();
   const { steps } = t.howIWork;
   const root = useRef(null);
   // Fasi già raggiunte dalla linea; senza animazioni lo sono tutte

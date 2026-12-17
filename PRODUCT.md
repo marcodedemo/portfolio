@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-React 18, Vite, React Router, CSS nativo, GSAP. Deploy su Vercel. EmailJS per il modulo, Vercel Analytics dietro consenso.
+React 18, Vite, React Router, CSS nativo, GSAP. Deploy su Vercel. EmailJS per il modulo, Vercel Analytics senza cookie né banner.
 
 ## Users
 
@@ -29,7 +29,7 @@ Quattro lavori verificabili online: Salís Ristorante Enoteca, Sci Club Miane, A
 ## Constraints
 
 - Restano stabili: ancore (#home, #about, #services, #portfolio, #contacts), eventi Analytics, SEO e JSON-LD, testo della privacy.
-- Italiano predefinito; inglese pronto ma nascosto da `SHOW_SWITCHES`.
+- Sito solo in italiano; tutti i testi sono in `src/data/texts.js`.
 - Il numero di telefono è pubblicato solo come WhatsApp.
 - WCAG AA, uso completo da tastiera, `prefers-reduced-motion` rispettato.
 

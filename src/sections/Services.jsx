@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import ServiceFigure from "../common/ServiceFigure";
 import { ScrollTrigger, useGSAP, MOTION_OK } from "../common/gsap";
 import { useMedia } from "../common/useMedia";
-import { useLang } from "../context/LanguageContext";
+import t from "../data/texts";
 
 // Soglia da tenere uguale a quella dei Servizi in style.css
 const WIDE = "(min-width: 900px), (min-width: 640px) and (orientation: landscape)";
@@ -10,7 +10,6 @@ const WIDE = "(min-width: 900px), (min-width: 640px) and (orientation: landscape
 const PINNED = `(min-height: 540px) and (orientation: portrait) and ${MOTION_OK}`;
 
 function Head() {
-  const { t } = useLang();
   return (
     <div className="services-head">
       <h2 id="services-title">{t.services.title}</h2>
@@ -32,7 +31,6 @@ function ServiceText({ item }) {
 }
 
 function More() {
-  const { t } = useLang();
   return (
     <p className="services-more">
       <strong>{t.services.ctaTitle}</strong> {t.services.ctaDesc}{" "}
@@ -43,7 +41,6 @@ function More() {
 
 // Schermi larghi: la figura resta ferma, i servizi scorrono accanto
 function SideBySide() {
-  const { t } = useLang();
   const list = useRef(null);
   const [step, setStep] = useState(-1);
 
@@ -82,7 +79,6 @@ function SideBySide() {
 
 // Telefono: una schermata ferma, scorrendo cambiano insieme testo e figura
 function PinnedServices() {
-  const { t } = useLang();
   const { items } = t.services;
   const track = useRef(null);
   const pin = useRef(null);
@@ -127,7 +123,6 @@ function PinnedServices() {
 
 // Schermi bassi e movimenti ridotti: niente di fisso, ogni servizio ha la sua figura
 function StackedServices() {
-  const { t } = useLang();
   return (
     <>
       <Head />

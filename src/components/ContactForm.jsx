@@ -7,7 +7,7 @@ import ContactMark from "../common/ContactMark";
 import { gsap, useGSAP, MOTION_OK } from "../common/gsap";
 import { takeOff } from "../common/takeOff";
 import { useMedia } from "../common/useMedia";
-import { useLang } from "../context/LanguageContext";
+import t from "../data/texts";
 import { EMAIL, LINKEDIN, whatsappUrl, trackWhatsApp } from "../data/contact";
 
 const SERVICE_ID  = import.meta.env.VITE_EMAILJS_SERVICE_ID;
@@ -54,7 +54,6 @@ function fillLevels({ name, email, message }, touched) {
 }
 
 function ContactForm() {
-  const { t } = useLang();
   const wide = useMedia(WIDE);
   const formRef = useRef(null);
   const coverRef = useRef(null);

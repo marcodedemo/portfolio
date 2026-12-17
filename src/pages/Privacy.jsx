@@ -51,7 +51,7 @@ function Privacy() {
 
       <Section title="3. Statistiche di visita">
         <p>
-          Solo se accetti dal banner, il sito usa <strong>Vercel Web Analytics</strong> e{" "}
+          Il sito usa <strong>Vercel Web Analytics</strong> e{" "}
           <strong>Vercel Speed Insights</strong> per statistiche aggregate e anonime. Questi
           strumenti non usano cookie. I dati raccolti sono:
         </p>
@@ -60,11 +60,14 @@ function Privacy() {
           <li>paese e area geografica approssimativa</li>
           <li>tipo di dispositivo, sistema operativo e browser</li>
           <li>tempi di caricamento della pagina</li>
+          <li>clic su WhatsApp e invio del modulo, senza il contenuto del messaggio</li>
         </ul>
         <p>
           Il visitatore è riconosciuto solo tramite un codice ricavato dalla richiesta, che viene
-          scartato entro 24 ore. Non è possibile risalire alla tua identità. La base giuridica è
-          il consenso (art. 6, par. 1, lett. a GDPR), revocabile in qualsiasi momento.
+          scartato entro 24 ore. Non è possibile risalire alla tua identità. Le statistiche
+          riguardano solo questo sito e non servono a profilarti né a mostrarti pubblicità: per
+          questo sono equiparate agli strumenti tecnici e non richiedono il consenso. Se in
+          passato le avevi rifiutate dal banner, la tua scelta resta valida.
         </p>
       </Section>
 
@@ -91,8 +94,7 @@ function Privacy() {
       <Section title="6. Cookie e memoria del browser">
         <p>
           Il sito non usa cookie di profilazione o di marketing. Salva nel tuo
-          browser solo la lingua, la scelta fatta sul banner e, fino alla chiusura della scheda, il
-          punto della pagina in cui eri arrivato.
+          browser solo il punto della pagina in cui eri arrivato, fino alla chiusura della scheda.
         </p>
       </Section>
 
@@ -104,12 +106,10 @@ function Privacy() {
           <li>accedere ai tuoi dati, rettificarli o cancellarli</li>
           <li>limitare il trattamento od opporti</li>
           <li>ricevere i dati in un formato portabile</li>
-          <li>revocare il consenso alle statistiche</li>
           <li>proporre reclamo al Garante per la protezione dei dati personali</li>
         </ul>
         <p>
-          Per esercitare questi diritti scrivi a {mail}. Per cambiare la scelta sulle statistiche
-          usa il link &quot;Gestisci cookie&quot; nel footer.
+          Per esercitare questi diritti scrivi a {mail}.
         </p>
       </Section>
 

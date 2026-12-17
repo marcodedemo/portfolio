@@ -19,11 +19,11 @@ Nella hero una grande m sta in piedi sul bordo inferiore e passa piano dal blu a
 ## Pagina
 
 1. Hero e Portfolio condividono un palco fisso: `src/sections/Stage.jsx`.
-2. Servizi: i pezzi della m, fermi a lato, si ricompongono in una figura per ogni voce: due vetrine, un bersaglio, un interruttore, due frecce. Accanto all'invito a scrivere torna la m. Figure in `src/common/ServiceFigure.jsx`, nello stesso ordine dei servizi in `translations.js`. Su telefono una schermata resta ferma, testo sopra e figura sotto entro gli stessi margini, e scorrendo cambiano insieme.
+2. Servizi: i pezzi della m, fermi a lato, si ricompongono in una figura per ogni voce: due vetrine, un bersaglio, un interruttore, due frecce. Accanto all'invito a scrivere torna la m. Figure in `src/common/ServiceFigure.jsx`, nello stesso ordine dei servizi in `texts.js`. Su telefono una schermata resta ferma, testo sopra e figura sotto entro gli stessi margini, e scorrendo cambiano insieme.
 3. Come lavoro: una linea blu sola attraversa le quattro fasi, in archi come quelli della m su schermi larghi e a serpentina da 1100px in giù. Avanza con lo scroll e accende il titolo della fase raggiunta; con movimenti ridotti è già completa. Tracciato calcolato in `src/sections/HowIWork.jsx` sulle misure date dal CSS.
 4. Chi sono: testo a sinistra e ritratto scontornato dentro un arco blu come quelli della m, con la testa che esce dal bordo. L'arco poggia sul bordo dei Contatti. Con lo scroll sale prima l'arco, poi la persona; con movimenti ridotti sono già al loro posto. Su telefono il ritratto sta sotto il testo. Componente: `src/sections/HomeAbout.jsx`.
 5. Contatti: fondo quasi bianco (`#f7f8fa`), titolo e tre campi a linea. L'animazione cambia con lo schermo. Su schermi larghi il pulsante resta fermo, titolo e form stanno a sinistra e a destra c'è la m grande, grigia, in piedi sul footer: nome, email e messaggio ne riempiono ciascuno una gamba di blu, e all'invio la m cresce fino a coprire la sezione. Su telefono la m non c'è e il pulsante è un foglio di carta: ogni campo completo ne piega un po' l'angolo, e all'invio si piega in un aeroplanino e vola via, e il blu del footer sale a coprire la sezione. In entrambi i casi segue il ringraziamento, e "Invia un altro messaggio" fa scendere il blu e riapre il form vuoto. Se l'invio fallisce il testo non si perde. Con movimenti ridotti si passa subito al ringraziamento. In sviluppo l'invio è simulato e non parte nessuna email. Componenti: `src/components/ContactForm.jsx`, `src/components/SendButton.jsx`, `src/common/ContactMark.jsx`; aeroplanino in `src/common/paperPlane.js` e `src/common/takeOff.js`.
-6. Footer: blu pieno, lo stesso che riempie la m dei Contatti, così su schermi larghi, a form completo, la lettera e il fondo sono un pezzo solo. A sinistra la frase, a destra i contatti, uno per riga, con linee sottili larghe quanto la m; sotto, le note legali. Su telefono tutto in colonna. Niente menu: è già nella testata, sempre visibile. Componente: `src/components/Footer.jsx`.
+6. Footer: blu pieno, lo stesso che riempie la m dei Contatti, così su schermi larghi, a form completo, la lettera e il fondo sono un pezzo solo. A sinistra la frase, a destra i contatti, uno per riga, con linee sottili larghe quanto la m; sotto, copyright e privacy. Su telefono tutto in colonna. Niente menu: è già nella testata, sempre visibile. Componente: `src/components/Footer.jsx`.
 
 ## Movimento
 
@@ -33,4 +33,4 @@ Nella hero una grande m sta in piedi sul bordo inferiore e passa piano dal blu a
 
 ## Invariati
 
-Testi, ancore, eventi Analytics, SEO, EmailJS, consenso, privacy, versione inglese nascosta.
+Testi, ancore, eventi Analytics, SEO, EmailJS. La versione inglese, che era nascosta, è stata tolta: il sito è solo in italiano.

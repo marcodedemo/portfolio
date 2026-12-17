@@ -4,7 +4,7 @@ import { MarkIntro } from "../common/Logo";
 import { MARK, MARK_BOX } from "../common/logoPaths";
 import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from "../common/gsap";
 import { useMedia } from "../common/useMedia";
-import { useLang } from "../context/LanguageContext";
+import t from "../data/texts";
 import projects from "../data/projects";
 
 // Sotto queste altezze testo e logo non stanno insieme: i lavori vanno in sequenza
@@ -27,12 +27,6 @@ const unitsFor = (step) => (step === 0 ? 1.6 : step + NEXT + 0.5);
 const BLUE = "#1f4fd8";
 const MARK_COLORS = projects.filter(({ ink }) => ink === "#ffffff").map(({ ground }) => ground);
 
-const localized = (project, lang) => ({
-  title: project.title,
-  description: lang === "en" ? project.shortDescriptionEn : project.shortDescription,
-  href: project.liveUrl,
-});
-
 // alt vuoto: il nome del cliente è nel titolo accanto
 function ClientLogo({ logo, eager, className }) {
   return <img {...logo} style={{ "--ratio": logo.width / logo.height }} alt="" loading={eager ? "eager" : "lazy"} decoding="async" className={className} />;
@@ -41,7 +35,6 @@ function ClientLogo({ logo, eager, className }) {
 // Nel palco fisso .hero-mark è solo un segnaposto: dà misura e posizione di
 // partenza alla m a tutto schermo
 function Hero() {
-  const { t } = useLang();
   return (
     <>
       <div className="hero-content">
@@ -66,13 +59,12 @@ function Hero() {
 }
 
 function ProjectInfo({ project }) {
-  const { lang, t } = useLang();
-  const { title, description, href } = localized(project, lang);
+  const { title, shortDescription, liveUrl } = project;
   return (
     <>
       <h3>{title}</h3>
-      <p>{description}</p>
-      <a className="link" href={href} target="_blank" rel="noopener noreferrer">
+      <p>{shortDescription}</p>
+      <a className="link" href={liveUrl} target="_blank" rel="noopener noreferrer">
         {t.portfolio.visit}
         <ArrowUpRight size={20} weight="bold" aria-hidden="true" />
         <span className="sr-only">{`${title}, ${t.a11y.newTab}`}</span>
@@ -82,7 +74,6 @@ function ProjectInfo({ project }) {
 }
 
 function PinnedStage() {
-  const { lang, t } = useLang();
   const root = useRef(null);
   const pin = useRef(null);
   const mark = useRef(null);
@@ -300,7 +291,7 @@ function PinnedStage() {
           {/* Doppione comodo per il mouse: da tastiera c'è il link nel testo */}
           <a
             className="works-logos"
-            href={localized(current, lang).href}
+            href={current.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
             tabIndex={-1}
@@ -320,7 +311,7 @@ function PinnedStage() {
               aria-current={i === step ? "true" : undefined}
               onClick={() => goTo(i)}
             >
-              <span>{localized(project, lang).title.split(" - ")[0]}</span>
+              <span>{project.title.split(" - ")[0]}</span>
             </button>
           ))}
         </nav>
@@ -331,7 +322,6 @@ function PinnedStage() {
 
 // Senza palco fisso: movimenti ridotti e telefoni in orizzontale
 function StackedStage() {
-  const { t } = useLang();
   return (
     <>
       <section id="home" aria-labelledby="home-title" className="hero hero-stacked">

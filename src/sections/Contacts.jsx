@@ -1,9 +1,7 @@
 import ContactForm from "../components/ContactForm";
-import { useLang } from "../context/LanguageContext";
+import t from "../data/texts";
 
 function Contacts() {
-  const { t } = useLang();
-
   return (
     <section id="contacts" className="contacts" aria-labelledby="contacts-title">
       <div className="wrap contacts-grid">
