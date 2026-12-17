@@ -21,7 +21,7 @@ const translations = {
     jumbo: {
       headline: ["Siti, gestionali", "e assistenti AI", "per studi e PMI."],
       intro: "Sono",
-      description: "sviluppatore web freelance a Follina\u00a0(TV).",
+      description: "sviluppatore web freelance in provincia di\u00a0Treviso.",
       cta: "Richiedi un preventivo gratuito",
     },
     about: {
@@ -151,7 +151,7 @@ const translations = {
     jumbo: {
       headline: ["Websites, software", "and AI assistants", "for small firms."],
       intro: "I'm",
-      description: "a freelance web developer based in Follina, near Treviso, Italy.",
+      description: "a freelance web developer based near Treviso, Italy.",
       cta: "Request a free quote",
     },
     about: {
