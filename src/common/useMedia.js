@@ -9,5 +9,6 @@ export function useMedia(query) {
     },
     [query]
   );
-  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches);
+  // Nella build non c'è uno schermo: vale la versione semplice, senza parti fisse
+  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
 }

@@ -19,7 +19,7 @@
   --section: clamp(88px, 12vw, 176px);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
-  /* Livelli: header, banner, salto al contenuto */
+  /* Livelli: header, salto al contenuto */
   --z-header: 10;
   --z-skip: 30;
 
@@ -67,6 +67,13 @@ a { color: inherit; text-underline-offset: 0.28em; text-decoration-thickness: 1.
 
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
 main:focus { outline: none; }
+
+/* Copia scritta dalla build per i motori di ricerca: React la toglie all'avvio.
+   Si vede solo senza JavaScript, senza il modulo che non potrebbe inviare. */
+.prerender, .prerender .form { display: none; }
+@media (scripting: none) {
+  .prerender { display: block; }
+}
 
 .wrap { width: 100%; max-width: 1520px; margin-inline: auto; padding-inline: var(--gutter); }
 .section { padding-block: var(--section); }

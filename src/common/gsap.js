@@ -5,7 +5,7 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 // Il font cambia le altezze del testo: ricalcola le posizioni quando è pronto
-document.fonts?.ready.then(() => ScrollTrigger.refresh());
+if (typeof document !== "undefined") document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
 export const MOTION_OK = "(prefers-reduced-motion: no-preference)";
 

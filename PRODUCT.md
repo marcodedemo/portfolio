@@ -30,6 +30,7 @@ Quattro lavori verificabili online: Salís Ristorante Enoteca, Sci Club Miane, A
 
 - Restano stabili: ancore (#home, #about, #services, #portfolio, #contacts), eventi Analytics, SEO e JSON-LD, testo della privacy.
 - Sito solo in italiano; tutti i testi sono in `src/data/texts.js`.
+- La build scrive home, privacy e 404 con i testi già nell'HTML (`scripts/prerender.mjs`). Titoli, dati strutturati e sitemap partono da `src/data/seo.js`: una pagina nuova va aggiunta lì e in `src/router.jsx`.
 - Il numero di telefono è pubblicato solo come WhatsApp.
 - WCAG AA, uso completo da tastiera, `prefers-reduced-motion` rispettato.
 
