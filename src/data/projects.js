@@ -2,6 +2,7 @@ import salis from "../assets/projects/salis.webp";
 import sciclubmiane from "../assets/projects/sciclubmiane.svg";
 import allenove from "../assets/projects/allenove.webp";
 import zamai from "../assets/projects/zamai.svg";
+import thevisionup from "../assets/projects/thevisionup.svg";
 
 // logo: marchio del cliente con sfondo trasparente, preso dai sorgenti del suo sito.
 // Zamai non ha un file: zamai.svg ricompone il monogramma della testata del sito.
@@ -29,6 +30,17 @@ const projects = [
     type: "Full-stack",
     technologies: ["Next.js", "TypeScript", "Tailwind", "Neon Postgres"],
     liveUrl: "https://www.sciclubmiane.org/",
+  },
+  {
+    slug: "thevisionup",
+    logo: { src: thevisionup, width: 1410, height: 1850 },
+    ground: "#221f20",
+    ink: "#ffffff",
+    title: "TheVisionUp",
+    shortDescription: "Pagina di contatto per una campagna sui social: ogni post porta a una domanda diversa e ogni richiesta arriva con l'indicazione del post da cui è partita.",
+    type: "Full-stack",
+    technologies: ["Next.js", "TypeScript", "GSAP", "Neon Postgres"],
+    liveUrl: "https://www.thevisionup.com/",
   },
   {
     slug: "allenove",
